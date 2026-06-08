@@ -1,6 +1,6 @@
 // Public API of @reearth/ui.
 //
-// Hybrid + slot pattern (RDD-DASHBOARD-2026-04 §D-1):
+// Hybrid + slot pattern:
 // - default integrated component: ReearthHeader
 // - individual slot components: Logo / AppLauncher / AccountSwitcher / UserMenu
 

@@ -4,9 +4,6 @@ Shared UI components for Re:Earth products. The first component is the **common
 header** (logo, app launcher, account switcher, user menu), distributed so that
 Dashboard / Visualizer / CMS / Flow render a unified header.
 
-Implements requirement **D-1 (Common Header Component)** of
-RDD-DASHBOARD-2026-04.
-
 ## Install
 
 ```sh

@@ -2,7 +2,6 @@
 //
 // The header is **Props-only**: it never calls APIs itself. The host app's
 // backend retrieves this data from reearth-accounts and passes it in as props.
-// See RDD-DASHBOARD-2026-04 §D-1 "API Design" and application-design §3.1.
 
 /** Theme of the header. */
 export type Theme = "light" | "dark";
