@@ -67,12 +67,50 @@ See [`src/types.ts`](src/types.ts) for the full TypeScript contract:
 ## Development
 
 ```sh
-yarn install
-yarn dev          # vite build --watch
-yarn build        # type-check + bundle to dist/ (ESM + CJS + d.ts)
-yarn type-check
-yarn lint
+npm install
+npm run dev          # vite build --watch
+npm run build        # type-check + bundle to dist/ (ESM + CJS + d.ts)
+npm run type-check
+npm run lint
 ```
+
+## Release
+
+Publishing is automated via [`.github/workflows/release.yml`](.github/workflows/release.yml)
+using npm **Trusted Publishing (OIDC)** — no long-lived `NPM_TOKEN` — and
+publishes with `--provenance`.
+
+```sh
+# 1. Bump "version" in package.json and merge via PR.
+# 2. Tag the release commit and push.
+git tag -a v0.1.1 -m "release 0.1.1"
+git push origin v0.1.1
+# 3. The publish job pauses on the `npm-publish` environment for reviewer approval.
+# 4. After approval, npm publishes with provenance — no token involved.
+```
+
+Verify after publish:
+
+```sh
+npm view @reearth/ui
+npm audit signatures
+```
+
+### One-time setup (admin)
+
+Before the automated flow works, these must be configured once:
+
+1. **Create the `reearth` npm org** and become a publisher.
+2. **Bootstrap publish** `0.1.0` once with a short-lived token (npm's UI needs
+   the package to exist before a Trusted Publisher can be attached), then revoke
+   the token.
+3. **npm → package → Settings → Trusted Publisher**: org `reearth`, repo
+   `reearth-ui`, workflow `release.yml`, environment `npm-publish`.
+4. **GitHub → Settings → Environments → `npm-publish`**: required reviewer(s),
+   restrict deployment to `v*` tags.
+5. **GitHub rulesets**: protect `main` (PR + linear history) and `refs/tags/v*`
+   (no creation/update/deletion except admin bypass). Add rulesets **last** to
+   avoid locking yourself out of the bootstrap commits.
 
 ## License
 
